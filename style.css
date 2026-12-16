@@ -49,8 +49,6 @@ a:hover { text-decoration: underline; }
 .brand { text-align: center; margin-bottom: 2.5rem; }
 .logo {
   width: 64px; height: 64px;
-  border-radius: 16px;
-  background: var(--accent);
   margin: 0 auto 1rem;
   display: block;
 }
