@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>Email confirmed · ByteSpun</title>
+  <link rel="stylesheet" href="../style.css">
+  <link rel="icon" href="../logo.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="../apple-touch-icon.png">
+  <style>
+    /* Only this page: the result card. */
+    .result {
+      text-align: center;
+      padding: 2rem 1.5rem;
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+    }
+    .mark {
+      width: 64px; height: 64px;
+      margin: 0 auto 1rem;
+      border-radius: 50%;
+      display: grid; place-items: center;
+      font-size: 2rem; font-weight: 700;
+      background: var(--accent); color: var(--on-accent);
+    }
+    .result.bad .mark { background: #b3261e; color: #ffffff; }
+    @media (prefers-color-scheme: dark) {
+      .result.bad .mark { background: #ffb4ab; color: #111317; }
+    }
+    .result h1 { font-size: 1.4rem; margin: 0 0 0.5rem; }
+    .result p { color: var(--muted); margin: 0; }
+  </style>
+</head>
+<body>
+  <!--
+    Supabase's Site URL points here (Authentication -> URL Configuration),
+    so this is where a sign-up confirmation link ends up. The app's code
+    doesn't name this address. Moved from the old separate Pages repo on
+    2026-12-16; see docs/account_emails_plan.md in the app repo.
+  -->
+  <div class="wrap">
+    <header class="brand">
+      <img class="logo" src="../logo.svg" alt="" width="64" height="64">
+    </header>
+
+    <main class="result" id="box">
+      <div class="mark" id="mark" aria-hidden="true">&#10003;</div>
+      <h1 id="title">Your email is confirmed</h1>
+      <p id="text">You can close this page, open the app and log in.</p>
+    </main>
+
+    <footer>
+      <nav>
+        <a href="../support.html">Support</a>
+        <a href="privacy.html">Privacy</a>
+        <a href="mailto:ByteSpun@gmail.com">Contact</a>
+      </nav>
+      <p>&copy; 2026 ByteSpun</p>
+    </footer>
+  </div>
+  <script>
+    // After a confirmation link, Supabase sends people here. If the link
+    // was old or already used, it adds error_description to the address
+    // (after ? or #); otherwise the email is already confirmed.
+    var query = new URLSearchParams(location.search);
+    var hash = new URLSearchParams(location.hash.replace(/^#/, ''));
+    var problem = query.get('error_description') || hash.get('error_description');
+    if (problem) {
+      problem = problem.replace(/\+/g, ' ').replace(/[.\s]+$/, '');
+      document.title = 'Link didn’t work · ByteSpun';
+      document.getElementById('box').className = 'result bad';
+      document.getElementById('mark').textContent = '!';
+      document.getElementById('title').textContent = 'That link didn’t work';
+      document.getElementById('text').textContent =
+        problem + '. If you already confirmed, just log in. Otherwise sign ' +
+        'up again in the app to get a new email.';
+    }
+    // Keep the one-time code out of the address bar and history.
+    if (location.search || location.hash) {
+      history.replaceState(null, '', location.pathname);
+    }
+  </script>
+</body>
+</html>
