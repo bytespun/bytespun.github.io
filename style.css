@@ -1,3 +1,12 @@
+/* Manrope (SIL Open Font License 1.1, see fonts/OFL.txt): one variable file, every weight 200-800 */
+@font-face {
+  font-family: "Manrope";
+  src: url("fonts/manrope-latin-wght-normal.woff2") format("woff2");
+  font-weight: 200 800;
+  font-style: normal;
+  font-display: swap;
+}
+
 :root {
   --bg: #ffffff;
   --text: #1a1a1a;
@@ -30,7 +39,7 @@ body {
   margin: 0;
   background: var(--bg);
   color: var(--text);
-  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  font-family: "Manrope", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
   line-height: 1.6;
   -webkit-font-smoothing: antialiased;
 }
@@ -54,7 +63,7 @@ a:hover { text-decoration: underline; }
   margin: 0 auto 1rem;
   display: block;
 }
-.brand h1 { font-size: 1.75rem; font-weight: 600; margin: 0; letter-spacing: -0.01em; }
+.brand h1 { font-size: 1.75rem; font-weight: 700; margin: 0; letter-spacing: -0.01em; }
 .tagline { color: var(--muted); margin: 0.25rem 0 0; }
 
 /* App list */
@@ -72,11 +81,11 @@ a:hover { text-decoration: underline; }
   object-fit: cover;
 }
 .app-body { flex: 1; min-width: 0; }
-.app-body h2 { font-size: 1.05rem; font-weight: 600; margin: 0; }
+.app-body h2 { font-size: 1.05rem; font-weight: 700; margin: 0; }
 .app-body p { color: var(--muted); margin: 0.1rem 0 0.5rem; font-size: 0.95rem; }
 .links { display: flex; flex-wrap: wrap; gap: 0.5rem; }
 .btn {
-  font-size: 0.85rem; font-weight: 500;
+  font-size: 0.85rem; font-weight: 600;
   padding: 0.35rem 0.75rem;
   border: 1px solid var(--border);
   border-radius: 999px;
