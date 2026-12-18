@@ -53,7 +53,8 @@
       locations you type in;</li>
       <li>grocery lists, stores, prices, meals, menus and kitchen stock;</li>
       <li>pets, including birthdays, medicines, appointments and costs;</li>
-      <li>vehicles, including VIN numbers, appointments and expenses;</li>
+      <li>vehicles, including nicknames, VIN numbers, appointments and
+      expenses;</li>
       <li>household jobs, logs, appliance manuals (including PDF files you upload), and service providers'
       names, phone numbers and email addresses;</li>
       <li>Money split groups and expenses, and the names, phone numbers and
@@ -66,6 +67,9 @@
     labels. Before a photo is uploaded, the app <strong>removes its location
     (GPS) and other hidden details</strong>. Photos are kept in private storage
     that only your family can open.</p>
+    <p>You can also take a photo of a vehicle's VIN so the app can read it
+    for you. That photo is cleaned the same way, used only to read the VIN
+    (see Services the app uses), and not saved by the app.</p>
 
     <h2>Information collected automatically</h2>
     <ul>
@@ -86,8 +90,8 @@
 
     <h2>Phone permissions</h2>
     <ul>
-      <li><strong>Camera:</strong> to take photos and scan grocery
-      barcodes, only when you choose to.</li>
+      <li><strong>Camera:</strong> to take photos and scan barcodes (on
+      groceries, or a vehicle's VIN), only when you choose to.</li>
       <li><strong>Microphone:</strong> to add items by voice from the app, its
       home-screen widgets or a Galaxy Watch. Your phone's speech service
       (for example, Google's) turns your words into text; only the text is
@@ -121,14 +125,23 @@
       <li><strong>Gmail</strong> sends emails such as reminders and daily
       summaries if you turn email on, and forwards feedback to me.</li>
       <li><strong>Anthropic (Claude)</strong> reads the text on a photo
-      when you ask the app to: a <strong>receipt</strong> in Money split, or an
-      <strong>appliance label</strong> in the household manuals. Only that one
+      when you ask the app to: a <strong>receipt</strong> in Money split, an
+      <strong>appliance label</strong> in the household manuals, or a
+      vehicle's <strong>VIN</strong> (the windshield plate, the door sticker,
+      or a registration or insurance card) in the vehicle form. Only that one
       photo is sent, and the result only fills in the form for you to check.
-      Other photos are never sent.
+      From a VIN photo, only the VIN is read. Other photos are never
+      sent.
       (<a href="https://www.anthropic.com/legal/privacy">Anthropic privacy policy</a>)</li>
       <li><strong>Open Food Facts</strong> suggests a product's name when you
       scan a barcode. Only the barcode number is sent.
       (<a href="https://world.openfoodfacts.org/privacy">Open Food Facts privacy policy</a>)</li>
+      <li><strong>NHTSA's VIN decoder</strong> (vPIC, a free service of the
+      U.S. National Highway Traffic Safety Administration) fills in a
+      vehicle's make, model and year when you tap Fill in from VIN, or after
+      you scan a VIN or read it from a photo. Only the VIN is sent, nothing
+      about you or your family.
+      (<a href="https://www.nhtsa.gov/about-nhtsa/privacy-policy">NHTSA privacy policy</a>)</li>
       <li><strong>Google ML Kit</strong> is the barcode reader (from Google
       Play services). When you scan a barcode, it sends Google details about
       your phone and the app (such as the model, Android version and app
