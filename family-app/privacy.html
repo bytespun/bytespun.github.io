@@ -31,9 +31,9 @@
     into it so you can all see it on your devices. It has no ads and no
     tracking, and I never sell your information. Homewoven doesn't collect 
     analytics about how you use it; it only notes which version of the app 
-    each device runs, to help fix problems. The barcode reader, which comes 
-    from Google, sends Google some technical details when you scan (see 
-    Services the app uses).</p>
+    each device runs, and sends a crash report if the app fails, to help fix
+    problems. The barcode reader, which comes from Google, sends Google some
+    technical details when you scan (see Services the app uses).</p>
 
     <h2>Information you give the app</h2>
     <h3>Your account</h3>
@@ -88,10 +88,16 @@
       <li>If you scan a barcode, <strong>technical details</strong> that
       Google's barcode reader sends to Google (see Services the app
       uses).</li>
+      <li>If the app fails, a <strong>crash report</strong>: the kind of
+      error and where in the app's code it happened, your phone's model,
+      Android version, memory and storage, the app's version, and an
+      identifier for the app's installation. It has no name, email or
+      account, and nothing you typed.</li>
     </ul>
     <p>The app does not track your location and has no advertising code.
-    The only analytics code is inside Google's barcode reader, described
-    under Services the app uses.</p>
+    The only code that sends technical details to Google for analysis is the
+    barcode reader and the crash reports, both described under Services the
+    app uses.</p>
 
     <h2>Phone permissions</h2>
     <ul>
@@ -112,8 +118,8 @@
     <h2>Who can see your information</h2>
     <p>Your <strong>family</strong>: the people who joined your family in the
     app with its invite code. Some things are visible only to the people you 
-    share them with, such as particular lists, pets or calendar events. The 
-    family's manager can see feedback sent by its members.</p>
+    share them with, such as particular lists, pets or calendar events.
+    Feedback you send from Settings comes only to me.</p>
     <p>I do not sell your information or share it with anyone for
     advertising.</p>
 
@@ -127,6 +133,13 @@
       <li><strong>Google Firebase Cloud Messaging</strong> delivers push
       notifications, using your device's push token.
       (<a href="https://firebase.google.com/support/privacy">Firebase privacy information</a>)</li>
+      <li><strong>Google Firebase Crashlytics</strong> receives the crash
+      reports described above and keeps them for 90 days.
+      (<a href="https://firebase.google.com/support/privacy">Firebase privacy information</a>)</li>
+      <li><strong>GitHub</strong> keeps a weekly backup of the app's
+      database, not its photos or files, for 30 days. The backup is
+      encrypted before it is stored, so GitHub can't read it.
+      (<a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement">GitHub privacy statement</a>)</li>
       <li><strong>Gmail</strong> sends emails such as reminders and daily
       summaries if you turn email on, and forwards feedback to me.</li>
       <li><strong>Anthropic (Claude)</strong> reads the text on a photo
@@ -192,8 +205,9 @@
     such as vehicles, pets, shared lists, and shared calendar events, are 
     handed over to another family member so the family does not lose them. 
     If you are the last person in your family, all of the family's information 
-    is deleted. Deleted information may remain in the service's backups for a limited
-    time before it is removed.</p>
+    is deleted. Deleted information may remain in backups for up to 30 days
+    before it is removed. The backups include a copy of photos and files that
+    I keep privately, only to restore them if they are ever lost.</p>
     <p>You can also edit or delete individual items in the app at any
     time.</p>
 
